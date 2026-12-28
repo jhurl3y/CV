@@ -1,191 +1,109 @@
-\documentclass[letterpaper,11pt]{article}
+% Build from the repository root with "make". All fonts ship with TeX Gyre.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.73in,top=0.6in,bottom=0.55in]{geometry}
+\usepackage{fontspec,xcolor,enumitem,hyperref}
 
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
-\usepackage{enumitem}
-\usepackage[pdftex]{hyperref}
-\usepackage{fancyhdr}
+\setmainfont{texgyrepagella-regular.otf}[
+  BoldFont=texgyrepagella-bold.otf, ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\definecolor{ink}{HTML}{162E2C}
+\definecolor{teal}{HTML}{136659}
+\definecolor{slate}{HTML}{445958}
+\definecolor{line}{HTML}{C6D5CF}
+\definecolor{rust}{HTML}{B54822}
 
-\pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
-\setlength{\footskip}{5pt}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.375in}
-\addtolength{\evensidemargin}{-0.375in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
-
-\urlstyle{same}
 \hypersetup{
-  colorlinks=true,
-  urlcolor=black
+  pdftitle={James Hurley | Senior Machine Learning Engineer},
+  pdfauthor={James Hurley}, colorlinks=true, urlcolor=teal
 }
-
-\raggedbottom
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
 \raggedright
-\setlength{\tabcolsep}{0in}
-
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
-
-%-------------------------
-% Custom commands
-\newcommand{\resumeItem}[2]{
-  \item\small{
-    \textbf{#1}{: #2 \vspace{-2pt}}
-  }
+\setlist[itemize]{
+  leftmargin=1.35em, labelsep=0.6em, label=\textcolor{teal}{\textbullet},
+  topsep=3pt, itemsep=2pt, parsep=0pt, partopsep=0pt
 }
 
-\newcommand{\resumeItemDate}[3]{
-  \item\small{
-    \textbf{#1}{: #2 \vspace{-2pt}}{\textit{\small#3}}
-  }
-}
-
-\newcommand{\resumeItemNoHeading}{\item\small\vspace{-2pt}}
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-1pt}\item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-5pt}
-}
-
-\newcommand{\resumeSubSubheading}[2]{
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-5pt}
-}
-
-\newcommand{\resumeProjectHeading}[3]{
-  \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      {#1} \textit{#2} & \textit{\small #3}
-    \end{tabular*}\vspace{-5pt}
-}
-
-\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
-
-\newcommand{\resumeSubItemDate}[3]{\resumeItemDate{#1}{#2}{#3}\vspace{-4pt}}
-
-\renewcommand{\labelitemii}{$\circ$}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-
-%-------------------------------------------
+% Layout
+\newcommand{\name}[1]{%
+  {\rmfamily\bfseries\fontsize{34}{38}\selectfont #1\textcolor{rust}{.}\par}}
+\newcommand{\headline}[1]{%
+  \vspace{4pt}%
+  {\color{teal}\bfseries\fontsize{13}{17}\selectfont #1\par}}
+\newcommand{\divider}{\hspace{0.65em}\textcolor{rust}{\textperiodcentered}\hspace{0.65em}}
+\newcommand{\block}[1]{%
+  \par\addvspace{16pt}%
+  {\small\bfseries\color{teal}\addfontfeatures{LetterSpace=2}%
+   \MakeUppercase{#1}\quad\textcolor{line}{\hrulefill}\par}%
+  \nobreak\vspace{5pt}}
+\newcommand{\role}[4]{%
+  \par\addvspace{10pt}%
+  {\bfseries\fontsize{11.5}{14}\selectfont #1\hfill
+    {\normalfont\sffamily\small\color{slate}#2}\par}%
+  {\color{teal}#3\hfill{\small\color{slate}#4}\par}}
+\newcommand{\project}[3]{%
+  \par\addvspace{6pt}\href{#2}{\textbf{#1}}\enspace #3\par}
 
 \begin{document}
+\sffamily\color{ink}\fontsize{10.5}{14}\selectfont
+\name{James Hurley}
+\headline{Senior Machine
+          Learning Engineer}
+\vspace{5pt}
+{\small\color{slate}San Francisco Bay Area\divider
+  \href{mailto:jhurley070@gmail.com}{jhurley070@gmail.com}\divider
+  \href{https://www.jameshurley.ie/}{jameshurley.ie}\divider
+  \href{https://github.com/jhurl3y}{github.com/jhurl3y}\divider
+  \href{https://www.linkedin.com/in/jhurley1/}{LinkedIn}\par}
 
-%----------HEADING-----------------
-\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
-  \textbf{\Large James Hurley} & \href{mailto:jhurley070@gmail.com}{jhurley070@gmail.com}  \href{tel:00353852428831}{+35385 242 8831}\\
-  102 Rosemount Estate, Dundrum, Dublin 14 & \href{https://www.linkedin.com/in/jhurley1/}{linkedin.com/in/jhurley1/}  \href{https://www.github.com/jhurl3y/}{github.com/jhurl3y/}
-\end{tabular*}
+\block{Experience}
+\role{SurveyMonkey}{2021--Present}
+     {Senior Machine Learning Engineer}{San Mateo, CA}
+\begin{itemize}
+  \item Designed a platform for sharing survey insights across products. Built both the service that
+        delivers the insights and the customer-facing interface.
+  \item Migrated more than 30 models and services to OpenTelemetry. Evaluated options for tracking
+        model performance and presented the findings to the engineering team.
+  \item Automated model evaluation, retraining and monitoring. Worked with data scientists to develop
+        features and deploy models for spam detection, personalisation and ranking.
+\end{itemize}
 
-%-----------EXPERIENCE-----------------
-\section{Experience}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {\href{https://www.surveymonkey.com}{SurveyMonkey}}{Dublin, Ireland}
-      {Software Engineer}{Aug 2018 - Present}
-      \resumeItemListStart
-        \resumeItemNoHeading
-          {Working as a key contributor in a high functioning growth team, liaising closely with product managers, designers and data analysts to enhance the SurveyMonkey product.}
-        \resumeItemNoHeading
-          {Developing full-stack customer facing in product features using React \& Python, touching multiple microservices. Consistently monitoring new feature rollout using A/B tests to gain insights \& metrics.}
-        \resumeItemNoHeading
-          {Maintaining and improving our internal A/B testing service used by multiple development teams across the company. Co-owner of the SurveyMonkey ads service used to promote features and advertise product updates.}
-        \resumeItemNoHeading
-          {Technical lead on various projects, writing tech specs and helping provide the technical direction to facilitate new requirements for experimentation. Writing unit tests and providing code reviews across multiple repositories.}
-        \resumeItemNoHeading
-          {Conducted many interviews for different software engineer roles for the payments \& growth teams.}
-        \resumeItem
-          {Technologies:}{ES6, React/Redux, Python, Pyramid, GraphQL, Docker, Jinja, Microservices, Webpack, pytest.}
-      \resumeItemListEnd
-    \resumeSubheading
-      {\href{https://www.exordo.com}{Ex Ordo}}{Galway, Ireland}
-      {Software Engineer}{Jun 2016 - Jul 2018}
-      \resumeItemListStart
-        \resumeItemNoHeading
-          {Built new features, improved existing features both front-end and back-end. Desiged systems and owned projects from concept to completion. Pushed commits daily; hot-fixed critical issues; thoroughly tested code.}
-        \resumeItemNoHeading
-          {Managed releases through Alpha/Beta testing, ensured our product was of highest possible quality. Worked effectively with the customer support team; answered questions \& resolved issues across all platforms.}
-        \resumeItem
-          {Technologies:}{Padrino, Ruby, ActiveRecord, SCSS, HAML, Javascript, Backbone.js, Git, MySQL.}
-      \resumeItemListEnd
-    \resumeSubSubheading
-      {Intern Software Engineer}{May 2015 - Sep 2015}
-      \resumeItemListStart
-        \resumeItemNoHeading
-          {Developed various internal tools to help customer support to manage operations, merge duplicate user accounts and setup test conference instances with fake data. Built features to automate manual work for conference organisers, including a duplicate paper finder and a ready-to-print timetable export tool.}
-      \resumeItemListEnd
-    \resumeSubheading
-      {\href{https://www.econiq.com}{Econiq}}{Galway, Ireland}
-      {Intern Software Engineer}{May 2014 - Sep 2014}
-      \resumeItemListStart
-        \resumeItemNoHeading
-          {Research internship related to JEE architecture and enterprise level web applications.}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
+\role{SurveyMonkey}{2018--2021}
+     {Software Engineer, International Growth}{Dublin, Ireland}
+\begin{itemize}
+  \item Built product features in React and Python, ran A/B tests and maintained the experimentation
+        service used by multiple product teams.
+  \item Co-owned the in-product advertising service. Wrote technical specifications, led design work
+        and reviewed code across multiple repositories.
+\end{itemize}
 
-%-----------EDUCATION-----------------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {National University of Ireland, Galway}{Galway, Ireland}
-      {BE in Electronic and Computer Engineering;  \textbf{1st Class Honours} (83/100)}{2012 -- 2016}
-    \resumeSubheading
-      {Yeats College, Galway}{Galway, Ireland}
-      {Achieved maximum score in state examinations: \textbf{625 points} with 8 As.}{2010 -- 2012}
-  \resumeSubHeadingListEnd
+\role{Ex Ordo}{2016--2018}
+     {Software Engineer}{Galway, Ireland}
+\begin{itemize}
+  \item Built conference registration, messaging and dashboard features in Ruby and JavaScript.
+        Managed releases through alpha and beta testing and resolved issues with the support team.
+  \item Built tools to flag duplicate paper submissions and generate printable conference schedules
+        during a 2015~internship.
+\end{itemize}
 
-%-----------AWARDS-----------------
-\section{Awards}
-  \resumeSubHeadingListStart
-    \resumeSubItemDate{ON Semiconductor Electronics Scholarship}
-      {Awarded to three final year students nationally each year.}{Sep 2015.}
-    \resumeSubItemDate{University Scholar}
-      {Awarded title ‘University Scholar’ based on third year results.}{Sep 2015.}
-    \resumeSubItemDate{Excellence scholarship}
-      {Awarded university entrance scholarship based on Leaving Certificate results.}{Oct 2012.}
-  \resumeSubHeadingListEnd
+\block{Selected projects}
+\project{Jitsu Notes}{https://www.jitsunotes.com/}
+  {Built an iPhone and web journal for jiu-jitsu. It turns a spoken recap of a class into
+   searchable technique notes that the user can review and edit.}
+\project{Fitness Timetables}{https://github.com/jhurl3y/fitness-timetables}
+  {Combined running, jiu-jitsu and fitness schedules in a weekly view.
+   Used a language model to extract classes from differently formatted web pages.}
+\project{Find My Way}{https://github.com/jhurl3y/wheelchair-nav}
+  {Built a Raspberry Pi rover and Android app to test a GPS navigation concept for wheelchair~users.
+   The app sent destinations over Bluetooth.}
 
-%-----------PROJECTS-----------------
-\section{Projects}
-  \resumeSubHeadingListStart
-    \resumeProjectHeading
-      {Final Year Project:}{\href{https://github.com/jhurl3y/wheelchair-nav}{To design a GPS-based autonomous system for wheelchair users}}{Sep 2015 - April 2016}
-      \resumeItemListStart
-        \resumeItem{Technologies Used}
-          {Android, Java, Google Maps API, Python, RFCOMM, UDP, Bluetooth, OpenCV, Control Systems, Kalman Filtering, Feature Detection and Optical Flow tracking.}
-      \resumeSubHeadingListEnd
-    \resumeProjectHeading
-      {3rd Year Project:}{\href{https://www.youtube.com/watch?v=6YqNerpiGpM}{EngSoc Student Card Scanner}}{Sep 2014 - April 2015}
-  \resumeSubHeadingListEnd
+\block{Education}
+\role{National University of Ireland, Galway}{2012--2016}
+     {BE in Electronic and Computer Engineering}{First Class Honours · 83\%}
+\vspace{3pt}
+ON Semiconductor Electronics Scholarship, University Scholar and University Entrance Scholarship.
 
-%--------PROGRAMMING SKILLS------------
- \section{Skills and Interests}
-   \resumeSubHeadingListStart
-     \resumeSubItem{Strong Technical Knowledge:}
-       {Javascript, Python, Ruby, Java, React, Redux, Pyramid, Webpack, HTML, CSS, MySQL, Padrino, Active Record, Android, Docker, GraphQL, pytest, Jest, Pyramid, Git.}
-     \resumeSubItem{Interests}
-       {Web \& Mobile Development, System Design, Databases, Electronics, Computer Vision, Machine Learning.}
-   \resumeSubHeadingListEnd
-
-%-------------------------------------------
+\block{Technical skills}
+\textbf{Languages and frameworks}\enspace Python, SQL, TypeScript, JavaScript, Ruby, React, GraphQL\par
+\textbf{Infrastructure and ML}\enspace AWS, Docker, Airflow, OpenTelemetry, Splunk, GitHub Actions
 \end{document}
