@@ -1,18 +1,34 @@
-### Overview
+# James Hurley
 
-This is my current up to date CV built with [LaTeX](https://www.latex-project.org/). Although usually used for technical and scientific documentation, [LaTeX](https://www.latex-project.org/) is handy for fitting a lot of information onto one page, hence pretty good for producing a nice CV. Feel free to take the code, modify it, use it as you please.
+My one-page CV, written in LaTeX. [View the PDF](cv.pdf) or [read the source](cv/cv.tex).
 
-### Setup
+## Build
 
-This is how I build a ready to go PDF using the tex files - I am using OSX + VSCode.
+Install [Tectonic](https://tectonic-typesetting.github.io/) and run this from the repository root.
 
-1. Download and install LaTeX [here](https://www.latex-project.org/get/).
-2. Add the installation to your PATH:
-   - Make sure the `/Library/TeX/texbin` path exists.
-   - Run `sudo vim /etc/paths` and add `/Library/TeX/texbin` to the end of the file. Make sure to save.
-   - Run `echo $PATH` and confirm your changes took effect.
-3. Download the following [VSCode extension](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop).
-   - Add `"latex-workshop.latex.outDir": "../out/"` to your `settings.json`
-   - Restart VSCode.
-4. Open `cv.tex`, type `CMD SHIFT P`, and click _LaTeX Workshop: Build LaTeX project_.
-5. The output files and pdf will be located in `/out`.
+```sh
+make
+```
+
+The first build downloads the required TeX packages and fonts. The output is
+`out/cv.pdf`. To compile without Make, run the following commands.
+
+```sh
+mkdir -p out
+tectonic --outdir out cv/cv.tex
+```
+
+## Edit
+
+The document uses TeX Gyre Pagella for the name and Heros for the body.
+The layout commands are above `\begin{document}` in [cv/cv.tex](cv/cv.tex).
+The content follows in reading order.
+
+```tex
+\role{SurveyMonkey}{2021--Present}
+     {Senior Machine Learning Engineer}{San Mateo, CA}
+```
+
+After reviewing the page and its links, run `cp out/cv.pdf cv.pdf` to update
+the preview. The [portfolio](https://www.jameshurley.ie/) serves a separate copy
+of the same PDF.
